@@ -77,6 +77,28 @@ A plataforma de referência (Ryzen 9 5950X, ASUS Prime B450-Plus) não
 suporta CXL, por isso a placa usa PCIe convencional com driver
 próprio, sem depender de coerência automática.
 
+
+## Variante UMC Core - so o cerebro, sem memoria extra
+
+Correcao de rumo de 24 de dezembro de 2026: a placa nao precisa de
+64 GB se a memoria do pool continuar a ser a VRAM das duas GPUs mais
+a RAM do PC. Nesse desenho a placa e apenas o cerebro dedicado que
+corre o programa UMC em hardware:
+
+- Indice de blocos, perfis, journal e prioridades: poucos MB.
+- Buffers de blocos em transito: 64 a 256 MB.
+- Memoria propria total realista: 512 MB a 1 GB, com folga.
+- Um FPGA pequeno e um unico chip DDR chegam.
+- Formato curto PCIe x1, do tamanho de uma placa de expansao USB,
+  para caber no slot PCIEX1_2 ou PCIEX1_3 que fica livre com as
+  duas GPUs instaladas nos slots x16.
+- Custo uma fracao da versao de 64 GB: sem 32 chips DDR4, sem PCB
+  longa de muitas camadas, sem dissipacao de dezenas de watts.
+
+A MA64 de 64 GB fica como variante de capacidade. A UMC Core e a
+variante de gestao: sempre ligada, sem roubar CPU nem RAM ao PC, a
+gerir o pool existente (5060 Ti 16 GB + 3060 12 GB + RAM 32 GB).
+
 ## Estado do projeto
 
 **Especificação técnica preliminar — não é um projeto pronto para
